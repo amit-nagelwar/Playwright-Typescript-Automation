@@ -26,13 +26,19 @@ test('Verify GET user API', async ({ request }) => {
 
 })
 
-test('queryy param',async({request})=>{
-    const response=await request.get('https://jsonplaceholder.typicode.com/users',{
-        params:{
-            id:'5'
+test.only('GET - List all collections', async ({ request }) => {
+ 
+    const response=await request.get('https://gorest.in/public/v2/users',
+        {
+            params:{
+                name:'Abhishek Sharma'
+            }
         }
-    })
-    console.log(await response.json());
+    )
+    expect(response.status()).toBe(200);    
+    const responseBody=await response.json();
+    console.log(responseBody);
+   // expect(responseBody[0].gender).toBe('male');
     
+});
 
-})
