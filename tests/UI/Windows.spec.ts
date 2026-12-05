@@ -1,6 +1,7 @@
 import{test,expect, Page} from "@playwright/test"
 
 test('Multiple windows',async({page,context})=>{
+    test.setTimeout(6000);
     await page.goto('https://demoqa.com/webtables');
     await expect(page.getByRole("heading",{name:'Web Tables'})).toBeVisible();
 

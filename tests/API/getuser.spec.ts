@@ -26,7 +26,7 @@ test('Verify GET user API', async ({ request }) => {
 
 })
 
-test.only('GET - List all collections', async ({ request }) => {
+test('GET - List all collections', async ({ request }) => {
  
     const response=await request.get('https://gorest.in/public/v2/users',
         {

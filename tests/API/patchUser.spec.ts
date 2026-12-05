@@ -5,14 +5,15 @@ import { test, expect } from '@playwright/test';
 test('PATCH - Update user', async ({ request }) => {
 
     const response = await request.patch(
-        'https://gorest.in/public/v2/users/1024',
+        'https://gorest.in/public/v2/users/1021',
         {
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': 'Bearer demo-token'
             },
             data: {
-                status: 'active'
+                status: 'active',
+                gender:'male'
             }
         }
     );

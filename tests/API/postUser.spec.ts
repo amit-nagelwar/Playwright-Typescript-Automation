@@ -10,10 +10,10 @@ test('post users ',async({request})=>{
             },
             data:
             {
-                name: 'Abhishek Sharma',
-                gender: 'male',
-                email: `aarav${Date.now()}@gmail.com`,
-                status: 'inactive'
+                name: 'Gouri Nagelwar',
+                gender: 'female',
+                email: `go@gmail.com`,
+                status: 'active'
             }
         }  
         )
@@ -24,8 +24,8 @@ test('post users ',async({request})=>{
 
     console.log(responseBody);
 
-    expect(responseBody.name).toBe('Abhishek Sharma');
-    expect(responseBody.gender).toBe('male');
+    expect(responseBody.name).toBe('Gouri Nagelwar');
+    expect(responseBody.gender).toBe('female');
     
 
 

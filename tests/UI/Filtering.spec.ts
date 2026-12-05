@@ -5,7 +5,7 @@ test('Practsing filter method',async({page})=>{
     console.log(await page.title());
     await expect(page.getByRole("heading",{name:'Buttons'})).toBeVisible();
     const buttons= page.getByRole("button");
-    console.log(buttons.count());
+    console.log(await buttons.count());
     const attribute=await buttons.filter({hasText:'Right Click Me'}).getAttribute('id');
     await page.waitForTimeout(3000);
     await buttons.filter({hasText:'Right Click Me'}).click({button:'right'});
