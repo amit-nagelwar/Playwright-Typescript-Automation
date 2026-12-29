@@ -32,7 +32,7 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'retain-on-failure',
     video: 'retain-on-failure',
-  
+    actionTimeout:2000,
   },
 
   /* Configure projects for major browsers */
@@ -67,9 +67,16 @@ export default defineConfig({
     //   name: 'Microsoft Edge',
     //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
     // },
+     {name: 'setup', testMatch: /.*\.setup\.ts/ },
+
      {
         name: 'Google Chrome',
-        use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+        use: {
+           ...devices['Desktop Chrome'],
+            channel: 'chrome',
+            storageState:'auth/user.json' 
+          },
+        dependencies:['setup']
       },
   ],
 

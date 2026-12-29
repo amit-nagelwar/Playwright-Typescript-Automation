@@ -28,13 +28,8 @@ test('Verify GET user API', async ({ request }) => {
 
 test('GET - List all collections', async ({ request }) => {
  
-    const response=await request.get('https://gorest.in/public/v2/users',
-        {
-            params:{
-                name:'Abhishek Sharma'
-            }
-        }
-    )
+    const response=await request.get('https://gorest.in/public/v2/users/1002');
+    
     expect(response.status()).toBe(200);    
     const responseBody=await response.json();
     console.log(responseBody);
